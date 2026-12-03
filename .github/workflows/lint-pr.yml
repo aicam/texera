@@ -17,7 +17,9 @@
 name: Lint PR
 
 on:
-  pull_request_target:
+  # GitHub blocks pull_request_target on public repositories by default, which left this
+  # required check unable to start. Reading the PR title needs only a read-only token.
+  pull_request:
     types:
       - opened
       - edited
@@ -33,7 +35,7 @@ jobs:
       pull-requests: read
     steps:
       - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Skip PR title validation for merge group
